@@ -1,7 +1,5 @@
 # Changes We Made to the Platform
 
-We made several updates as we moved from the starter application to our DATA 520 experiment.
-
 ## Keeping the experiments organized
 
 - The application checks that generated responses use the correct scenario and stakeholder IDs.
@@ -14,7 +12,7 @@ We made several updates as we moved from the starter application to our DATA 520
 
 Getting valid JSON or an existing citation ID doesn't mean a statement is historically correct. Our code also estimates whether a prompt fits the model's available context, but that check isn't a substitute for verifying the exact token count.
 
-In our reported treaty study, 42 of the 45 planned runs completed. The three missing runs were in the Ramsar multi-agent condition. Our accuracy and coverage results were evaluated with AI assistance, not independently verified by human reviewers.
+See the [experiment results](V2_README.md#study-results-and-limits) for the run counts and scoring limitations.
 
 ## Running the application
 

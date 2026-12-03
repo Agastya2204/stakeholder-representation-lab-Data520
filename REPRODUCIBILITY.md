@@ -1,6 +1,6 @@
 # How to Reproduce the Study
 
-We want other researchers to be able to tell what we ran, which documents we used, and how the results were scored. The code is in this repository, but the original experiment database and document collection are not included.
+To reproduce our reported scores, you need the original experiment database and source documents in addition to the code here.
 
 ## Before running experiments
 

@@ -1,6 +1,6 @@
 # Environmental Policy Experiment (V2)
 
-This file explains the updated experiment that we used for our DATA 520 research. For a general introduction to the project, start with [README.md](README.md).
+For the application overview, see the [README](README.md).
 
 ## What we compared
 
@@ -18,11 +18,11 @@ Each condition used the same frozen source evidence for a scenario. The program 
 
 We treated statements about documented treaty responsibilities differently from hypothetical actions. The checklist wasn't provided to the model while it generated answers.
 
-This process helps us compare outputs, but **AI evaluation is not the same as independent human verification**. We still need people to check whether the cited passages really support each claim.
+We used AI-assisted scoring. Independent human reviewers still need to check the claims against the cited passages.
 
 ## Study results and limits
 
-We planned five agreements × three configurations × three repetitions, for 45 runs. We completed 42. All three missing runs were for the Ramsar multi-agent condition after a statement-ID problem, so the balanced comparison used the four agreements with complete results.
+We planned five agreements × three configurations × three repetitions, for 45 runs. We completed 42. All three missing runs were for the Ramsar multi-agent condition because of a duplicate statement ID, so the balanced comparison used the four agreements with complete results.
 
 The multi-agent method showed slightly higher checklist coverage, while the unstructured single-agent method showed slightly higher factual support. The differences were not statistically significant. Our results shouldn't be read as proof that one method is better in general.
 

@@ -1,7 +1,5 @@
 # Testing and Verification Notes
 
-We want to be clear about the difference between checking that the program runs and checking that its answers are correct.
-
 ## Software testing
 
 During development, Python compilation and shell-script syntax checks passed, and four tests in `tests/test_hardening.py` passed in a separate test environment. These are earlier development checks, **not** a claim that every test in this GitHub version has been rerun.

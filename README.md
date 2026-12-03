@@ -30,11 +30,9 @@ We also built an evaluation system to compare AI responses with the source docum
 
 ## What We Found
 
-We planned 45 experiment runs and completed 42. The remaining three runs, all from the Ramsar multi-agent condition, were affected by a technical issue.
+We planned 45 experiment runs and completed 42. A duplicate statement ID caused all three Ramsar multi-agent runs to fail.
 
 Our preliminary results suggested that the multi-agent approach included a slightly broader range of responsibilities, while the unstructured single-agent approach had a slightly higher factual-support rate. However, the differences were not statistically significant.
-
-The biggest takeaway from our project is that using more AI agents does not automatically make an analysis more accurate. Checking the evidence and reviewing the results is just as important as choosing the AI setup.
 
 ## Limitations
 
@@ -53,9 +51,4 @@ To run it, you'll need Python, Ollama, the Qwen3 8B model, and the appropriate p
 
 For more details about the experiment setup, see `V2_README.md`.
 
-## Project Status
-
-This repository contains our DATA 520 research application and experimental code. 
-The overall goal is to develop a tool that helps researchers organize evidence and understand different perspectives more efficiently, while keeping people responsible for checking the results.
-
-Thank You Evan and data 520 team!
+Thanks to Evan and the DATA 520 team!

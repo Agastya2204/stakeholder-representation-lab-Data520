@@ -17,4 +17,4 @@ We chose Flask and SQLite to keep the application manageable and used Ollama to 
 
 It wasn't enough to check whether a model returned the right format or a valid citation ID. A statement could still misrepresent a treaty obligation or leave out an important condition. We added validation and saved failed attempts so we could see where a run went wrong instead of silently ignoring errors.
 
-The study's reported scores were AI-assisted and have not been independently checked by human reviewers. The repository also excludes the original research database and source documents. See [README.md](README.md) for the overview and [V2_README.md](V2_README.md) for experiment details.
+The [experiment notes](V2_README.md) describe how we scored the responses.
