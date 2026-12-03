@@ -1,6 +1,6 @@
 # Stakeholder Representation Research Lab
 
-This repository extends the professor's RAG starter into a controlled comparison of unstructured single-agent, structured single-agent, and independent stakeholder-agent Qwen3 8B simulations. The original exploratory RAG remains available but is excluded from the primary comparison.
+This repository extends the Mr. Gaikwad's RAG starter into a controlled comparison of unstructured single-agent, structured single-agent, and independent stakeholder-agent Qwen3 8B simulations. The original exploratory RAG remains available but is excluded from the primary comparison.
 
 ## Research quick start (Longleaf)
 
