@@ -30,7 +30,7 @@ We also built an evaluation system to compare AI responses with the source docum
 
 ## What We Found
 
-We planned 45 experiment runs and completed 42. A duplicate statement ID caused all three Ramsar multi-agent runs to fail.
+We planned 45 experiment runs and completed 42. A duplicate statement ID caused all three Ramsar multi-agent runs to fail. We compared the three approaches using the four agreements with complete results.
 
 Our preliminary results suggested that the multi-agent approach included a slightly broader range of responsibilities, while the unstructured single-agent approach had a slightly higher factual-support rate. However, the differences were not statistically significant.
 
@@ -44,11 +44,13 @@ This project is a research prototype. It is not intended to replace diplomatic j
 
 ## Running the Project
 
-The repository includes the Python application, frontend, research scripts, and tests.
+Install Python 3.11 or newer and Ollama, then run the setup and launcher from the repository folder.
 
-To run it, you'll need Python, Ollama, the Qwen3 8B model, and the appropriate project dependencies. The original research datasets and model files are not included in this repository.
+- **Windows** — Run `./setup_windows.ps1` in PowerShell, then `./start_windows.ps1`.
+- **macOS or Linux** — Run `bash setup_local.sh`, `ollama pull qwen3:8b`, then `bash start_local.sh`.
+- **UNC Longleaf** — Run `bash start.sh` from a compute allocation or an Open OnDemand Desktop session.
 
+Open the address printed by the launcher. To reproduce the reported scores, you also need the original source documents and experiment database, which are outside this repository.
 
-For more details about the experiment setup, see `V2_README.md`.
 
 Thanks to Evan and the DATA 520 team!
