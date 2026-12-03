@@ -1,0 +1,48 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+rag-venv/
+rag-local-venv/
+chroma_db/
+ollama.log
+create.log
+.Modelfile.run
+research_data/
+exports/
+.DS_Store
+
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv*/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Generated databases, models, and logs
+research_data/
+chroma_db/
+data/
+logs/
+*.sqlite3
+*.db
+*.log
+*.sif
+*.gguf
+ollama-models/
+
+# Backups
+*.backup*
+*.before_update.*
+*.before_id_fix
+.github/workflows/
