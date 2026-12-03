@@ -245,7 +245,9 @@ def test_experiment_api_queues_background_work(tmp_path,monkeypatch):
         def preflight(self,sid,version): return {"checks":"passed"}
         def run(self,*key): completed.set()
     monkeypatch.setattr(server,"ExperimentRunner",BackgroundRunner)
-    response=server.app.test_client().post("/api/experiments/run",json={"scenario_id":"S","version":1,"condition":"structured","repetition":1})
+    client=server.app.test_client()
+    assert client.post("/api/auth/bootstrap",json={"id":"researcher","password":"long-password"}).status_code==201
+    response=client.post("/api/experiments/run",json={"scenario_id":"S","version":1,"condition":"structured","repetition":1})
     assert response.status_code==202 and response.get_json()["status"]=="queued"
     assert completed.wait(1)
 

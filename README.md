@@ -53,4 +53,6 @@ Run the commands from the repository folder. On Windows, macOS, or Linux, instal
 Open the address printed by the launcher. On a fresh database, create a researcher account in the web app, then create a scenario and upload your own source documents. To reproduce the reported scores, you also need the original source documents and experiment database, which are outside this repository.
 
 
+Run the automated tests with `python -m pytest -q -m "not real_ollama"` in the project’s Python environment. Two tests use the original study database and will skip unless you set `DATA520_ORIGINAL_STUDY_DB` to its path.
+
 Thanks to Evan and the DATA 520 team!

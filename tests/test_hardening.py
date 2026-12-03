@@ -71,7 +71,7 @@ def test_unknown_citation_is_logged(study):
 
 def test_three_conditions_use_full_evidence(study):
     for condition,n_calls in [('unstructured',1),('structured',1),('multi_agent',2)]:
-        fake=FakeModel(); result=ExperimentRunner(study,fake).run('SC001',1,condition,1)
+        fake=FakeModel(); result=ExperimentRunner(study,fake,ModelConfig(tokens_per_stakeholder=512)).run('SC001',1,condition,1)
         assert result['status']=='complete' and len(fake.calls)==n_calls
         assert all('[DOC1:P001]' in c['user'] for c in fake.calls)
         assert sum(c['max_tokens'] for c in fake.calls)==1024

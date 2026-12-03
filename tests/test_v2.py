@@ -1,5 +1,6 @@
 """V2 regression tests. These use synthetic judge responses and never claim accuracy."""
 import json
+import os
 import sqlite3
 from pathlib import Path
 
@@ -39,9 +40,19 @@ def test_judge_validation_rejects_hallucinated_sources():
                          "checklist": []}, ["one"], {"one": "documented_position"}, [], {"real"})
 
 
-def test_v2_clone_preserves_original_database(tmp_path):
-    original = Path(__file__).resolve().parents[1] / 'research_data' / 'research.sqlite3'
-    if not original.exists(): pytest.skip('requires supplied sample DB')
+@pytest.fixture
+def original_study_db():
+    path = os.getenv("DATA520_ORIGINAL_STUDY_DB")
+    if not path:
+        pytest.skip("set DATA520_ORIGINAL_STUDY_DB to run against the original study database")
+    database = Path(path)
+    if not database.is_file():
+        pytest.fail(f"Original study database not found at {database}")
+    return database
+
+
+def test_v2_clone_preserves_original_database(tmp_path, original_study_db):
+    original = original_study_db
     before = original.read_bytes()
     result = prepare(original, tmp_path/'v2')
     assert result['cleared_final_runs'] == 45
@@ -54,9 +65,8 @@ def test_v2_clone_preserves_original_database(tmp_path):
     with pytest.raises(FileExistsError): prepare(original, tmp_path/'v2')
 
 
-def test_resumable_evaluation_saves_auditable_parts(tmp_path):
-    original = Path(__file__).resolve().parents[1] / 'research_data' / 'research.sqlite3'
-    if not original.exists(): pytest.skip('requires supplied sample DB')
+def test_resumable_evaluation_saves_auditable_parts(tmp_path, original_study_db):
+    original = original_study_db
     with sqlite3.connect(original) as src, sqlite3.connect(tmp_path/'judge.sqlite3') as dest:
         src.backup(dest)
     db = Database(tmp_path/'judge.sqlite3')
