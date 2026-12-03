@@ -44,13 +44,13 @@ This project is a research prototype. It is not intended to replace diplomatic j
 
 ## Running the Project
 
-Install Python 3.11 or newer and Ollama, then run the setup and launcher from the repository folder.
+Run the commands from the repository folder. On Windows, macOS, or Linux, install Python 3.11 or newer and start Ollama first.
 
 - **Windows** — Run `./setup_windows.ps1` in PowerShell, then `./start_windows.ps1`.
 - **macOS or Linux** — Run `bash setup_local.sh`, `ollama pull qwen3:8b`, then `bash start_local.sh`.
-- **UNC Longleaf** — Run `bash start.sh` from a compute allocation or an Open OnDemand Desktop session.
+- **UNC Longleaf** — From a compute allocation or Open OnDemand Desktop session, run `bash setup_rag.sh` once to install the dependencies and download the models. Then run `bash start.sh`.
 
-Open the address printed by the launcher. To reproduce the reported scores, you also need the original source documents and experiment database, which are outside this repository.
+Open the address printed by the launcher. On a fresh database, create a researcher account in the web app, then create a scenario and upload your own source documents. To reproduce the reported scores, you also need the original source documents and experiment database, which are outside this repository.
 
 
 Thanks to Evan and the DATA 520 team!

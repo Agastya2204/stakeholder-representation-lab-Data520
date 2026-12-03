@@ -43,7 +43,7 @@ if [ "$THREADS" -lt 4 ]; then
   echo "         Restart your session with --cpus-per-task=4 (or more)."
 fi
 
-# --- Free ports, so a leftover process or another student never blocks you ---
+# --- Choose available ports for Ollama and the web app ---
 export OLLAMA_HOST=127.0.0.1:$(pick_port 11500)
 export LOCAL_LLM_BASE_URL="http://$OLLAMA_HOST/v1"   # real env vars override .env
 if [ "$MODE" = "web" ]; then export PORT=$(pick_port 3001); fi

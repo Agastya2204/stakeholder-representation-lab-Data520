@@ -129,7 +129,6 @@ const resultTable=(columns,rows)=>`<div class="table-scroll"><table><thead><tr>$
 const fPct=x=>x==null?'Not available':`${(Number(x)*100).toFixed(1)}%`;
 const fDelta=x=>x==null?'Not available':`${x>0?'+':''}${(Number(x)*100).toFixed(1)} percentage points`;
 function resultSection(title,subtitle,body){return `<section class="card research-result"><div class="section-head"><h3>${esc(title)}</h3></div><p class="field-help">${esc(subtitle)}</p>${body}</section>`}
-// V2 AI evaluations never masquerade as independent human reviewers.
 async function loadAIEvaluation(){
   try {
     const [summary, runs] = await Promise.all([api('/api/ai-evaluations'), api('/api/experiments')]);

@@ -159,7 +159,6 @@ class AIEvaluator:
                 response: dict[str, Any] = {}
                 raw = ""
                 try:
-                    # The evaluation is deliberately deterministic and NOT a second human reviewer.
                     response = self.client.chat(config=self.model, system=PROMPT_SYSTEM, user=prompt,
                                                 seed=520, max_tokens=budget, response_schema=schema,
                                                 temperature=self.cfg.temperature)

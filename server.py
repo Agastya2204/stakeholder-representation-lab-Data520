@@ -226,7 +226,7 @@ def diplomat_survey():
 def v1_ai_results():
     source = db.path.parent / "v1_evaluation.sqlite3"
     if not source.exists(): return jsonify({"available": False})
-    # This copy is deliberately separate from the read-only v1_snapshot baseline.
+    # Copy the baseline before writing V2 changes.
     from research.db import Database as DB
     return jsonify({"available": True, "summary": ai_summary(DB(source))})
 
