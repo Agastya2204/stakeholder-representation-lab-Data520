@@ -1,21 +1,15 @@
-# Real-model verification
+# Early Qwen3 8B Test
 
-Verified locally on 2026-11-15 (America/New_York).
+Before the environmental treaty experiment, we ran a small formatting test to see whether Qwen3 8B could return responses in the structure our program expected.
 
-- Ollama: `0.40.16`
-- Model: `qwen3:8b` (`8.2B`, `Q4_K_M`)
-- Digest: `500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41`
-- Thinking mode: disabled and confirmed by the integration probe
-- Automated suite: 25 passed, including the real-Ollama test
+The recorded local test on November 15, 2026 used Ollama `0.40.16` and `qwen3:8b` (Q4_K_M). The earlier test record reported 25 passing automated tests, including a real-model integration check. We haven't independently rerun that exact environment as part of this documentation update.
 
-An isolated synthetic pilot ran all three conditions with one stakeholder and one frozen passage. The first prompt version produced structurally invalid shortened citations (`DOC:P001`), which the validator correctly retained as incomplete attempts. The prompt was versioned and revised to enumerate exact valid passage IDs. A new pilot scenario then completed all three conditions successfully with citation `CHECK02_DOC_CHECK:P001`.
+For the test, we used a made-up scenario with one stakeholder and one source passage. At first, the model shortened a citation ID, which caused validation to fail. After updating the prompt to include the exact valid IDs, the test completed successfully.
 
-Recorded successful-call usage:
-
-| Condition | Prompt tokens | Completion tokens | Limit |
-|---|---:|---:|---:|
+| Condition | Prompt tokens | Completion tokens | Output limit |
+| --- | ---: | ---: | ---: |
 | Unstructured | 390 | 97 | 512 |
 | Structured | 422 | 97 | 512 |
 | Multi-agent (one stakeholder) | 414 | 97 | 512 |
 
-This synthetic formatting pilot does not establish historical accuracy or prove that 512 tokens will be sufficient for multi-stakeholder historical scenarios. A representative historical pilot is still required before freezing final study settings. Longleaf/Slurm deployment remains separately unverified on the actual cluster.
+This was a basic formatting check, not a test of treaty knowledge. The later environmental experiment used actual historical source materials and is described in [V2_README.md](V2_README.md).

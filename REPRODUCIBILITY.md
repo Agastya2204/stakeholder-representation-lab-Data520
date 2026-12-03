@@ -1,12 +1,19 @@
-# Reproducibility protocol
+# How to Reproduce the Study
 
-1. Record the Git commit, Ollama version, Qwen model tag/digest, host allocation, and environment export.
-2. Validate original document dates, provenance, and passage extraction. Freeze the scenario and corpus hash.
-3. Approve and freeze the reference checklist separately; it must never appear in an inference prompt.
-4. Run preflight and retain its configuration record. Use seeds 101, 202, and 303 without changing settings between conditions.
-5. Preserve every attempt, including failures. Do not count incomplete simulations as outputs or repair scientific responses silently.
-6. Use two independent blinded reviewers. Reveal neither condition metadata nor the other review until both are complete. Preserve original ratings after adjudication.
-7. Treat the five scenarios—not 45 outputs—as independent comparison units. Report uncertainty and small-sample limitations.
-8. Export and checksum the final bundle; archive the frozen source corpus under the project's authorized data-governance process.
+We want other researchers to be able to tell what we ran, which documents we used, and how the results were scored. The code is in this repository, but the original experiment database and document collection are not included.
 
-Exact reproduction across different hardware or Ollama releases is not guaranteed even with fixed seeds. The model digest, runtime, prompt, corpus hash, parameters, and raw responses are therefore part of the scientific record.
+## Before running experiments
+
+1. Record the Git commit, Python and Ollama versions, Qwen3 8B model version, and computing environment.
+2. Check the source documents, including their dates and whether they reflect the treaty provisions being studied.
+3. Set up the same scenarios and role assignments. Freeze the sources and reference checklists before generating responses.
+4. Keep the prompts, model settings, and three repetition seeds (`101`, `202`, `303`) consistent across the approaches.
+5. Save every attempt, including responses that fail validation, instead of rewriting or silently replacing them.
+
+## Checking the results
+
+Our reported scores were AI-assisted. For stronger evidence, the next study should have independent reviewers check individual claims and citations without seeing which AI approach produced them. Any disagreements should be recorded and resolved separately.
+
+When comparing approaches, treat each agreement as a scenario rather than counting all repeated runs as fully independent cases. Report missing runs and uncertainty instead of treating them as zero accuracy.
+
+A model can produce somewhat different responses on different hardware or software versions, even when the same seed is used. Save the original prompts, settings, source files, responses, and evaluations whenever possible.

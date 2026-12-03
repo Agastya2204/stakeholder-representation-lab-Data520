@@ -1,32 +1,20 @@
-# Project audit
+# How We Built the Project
 
-## Existing components
+Our DATA 520 project started with a document-search application (RAG) that we adapted for our environmental policy research question. The original search features are still in the code, but the main study compares three ways to ask Qwen3 8B to describe stakeholder responsibilities.
 
-- `rag.py`: local/Azure model clients, sentence-transformer embeddings, Chroma retrieval, and a prompt-injection-resistant question-answering prompt.
-- `ingest.py`: incremental PDF/TXT extraction, overlapping chunks, content fingerprints, and crash-tolerant Chroma upserts.
-- `server.py`, `cli.py`, and `public/index.html`: a minimal Flask/CLI question-answering interface.
-- `setup_rag.sh`, `start.sh`, and `common.sh`: Longleaf-aware Python environment, Apptainer/Ollama lifecycle, Slurm safeguards, resource-sensitive model creation, and clean shutdown.
+## Main parts of the application
 
-## Reusable functionality
+- `public/index.html` is the web interface, and `server.py` handles requests from it.
+- `research/experiment.py` and `research/prompts.py` run the unstructured single-agent, structured single-agent, and multi-agent conditions.
+- `research/managers.py` and `research/db.py` organize scenarios, documents, and saved results using SQLite.
+- `research/ai_evaluation.py` compares generated statements with source passages and reference checklists.
+- `rag.py` and `ingest.py` support the older document-search feature.
+- The `.slurm` scripts are used to submit jobs on UNC Longleaf.
 
-The exploratory RAG endpoint and CLI remain available. PDF/text extraction concepts and the Longleaf startup lifecycle are retained. The new primary experiment does **not** use top-k retrieval; it constructs one frozen, complete corpus shared by every condition.
+We chose Flask and SQLite to keep the application manageable and used Ollama to run Qwen3 8B. The multi-agent approach makes separate calls for assigned roles and combines their responses. The agents do **not** communicate with one another.
 
-## Missing research requirements
+## What we learned while building it
 
-The starter had no scenarios, provenance-rich documents/passages, freezing/versioning, reference checklists, experimental conditions, fairness checks, structured validation, durable attempt logs, blinded review, adjudication, statistics, exports, authentication, or automated tests.
+It wasn't enough to check whether a model returned the right format or a valid citation ID. A statement could still misrepresent a treaty obligation or leave out an important condition. We added validation and saved failed attempts so we could see where a run went wrong instead of silently ignoring errors.
 
-## Compatibility problems
-
-- The default model was `llama3.2:3b`, not the required `qwen3:8b`.
-- The OpenAI-compatible endpoint does not expose all Ollama metadata and thinking controls, so experimental calls use Ollama's native API.
-- Chroma chunk IDs are filename/index based and are unsuitable as frozen scholarly citations.
-- The supplied archive was not a Git checkout. A local repository is initialized during implementation; no remote is configured or pushed.
-
-## Decisions and justifications
-
-- Flask plus SQLite and server-rendered/static JavaScript minimize Longleaf dependencies while supporting the complete workflow.
-- Scientific artifacts use immutable snapshots, SHA-256 hashes, database transactions, and raw-attempt preservation.
-- Qwen is configured through the native Ollama API with explicit sampling, context, seed, output limit, and non-thinking mode.
-- Multi-agent calls are sequential by default to fit CPU nodes. Independence is enforced by constructing every request from frozen inputs only.
-- Lightweight role accounts support blinded review. UNC SSO and institutional authorization remain deployment integrations.
-
+The study's reported scores were AI-assisted and have not been independently checked by human reviewers. The repository also excludes the original research database and source documents. See [README.md](README.md) for the overview and [V2_README.md](V2_README.md) for experiment details.

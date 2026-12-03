@@ -1,26 +1,21 @@
-# Verification report — updated project
+# Testing and Verification Notes
 
-## Independently executed in this environment
+We want to be clear about the difference between checking that the program runs and checking that its answers are correct.
 
-- Python bytecode compilation passed for research package, tests and application entry points.
-- Bash syntax checks passed for the local and cluster shell scripts.
-- New regression suite `tests/test_hardening.py`: **4 passed**.
-- Source inspected and research-validation fixes implemented.
+## Software testing
 
-## Unable to execute here
+During development, Python compilation and shell-script syntax checks passed, and four tests in `tests/test_hardening.py` passed in a separate test environment. These are earlier development checks, **not** a claim that every test in this GitHub version has been rerun.
 
-- Full original pytest suite: Flask/Werkzeug and krippendorff are not installed.
-- Package installation: package repository DNS/network unavailable.
-- Running web dashboard: Flask missing.
-- Real Qwen3 8B inference: Ollama and model are not available in the container.
-- Longleaf deployment: no access to UNC compute environment.
+A separate Qwen3 8B formatting test is described in [REAL_MODEL_VERIFICATION.md](REAL_MODEL_VERIFICATION.md). That test checked whether the model followed the required response format; it did not measure historical accuracy.
 
-## Do not infer from these checks
+## Our environmental policy experiment
 
-- No actual historical-factual accuracy or source-support rate has been measured.
-- No five-scenario, 45-output study has been run.
-- The software has not been independently verified end to end on Windows, macOS or Longleaf.
+We planned 45 model runs across five agreements. We completed 42, with three missing Ramsar multi-agent runs after a duplicate statement-ID error. Because of that gap, our comparisons across all three approaches use four complete scenarios.
 
-## Exact next steps
+The reported accuracy and coverage results were produced using AI-assisted evaluation. We did not have two independent human reviewers verify every statement, so the results are preliminary. A matching citation ID also doesn't guarantee that the passage supports the claim.
 
-Run setup and tests using the updated Windows PowerShell or macOS/Linux scripts, then test with a pilot scenario with at least three stakeholders, manually verified historical documents, and a frozen human-reviewed checklist.
+## What still needs checking
+
+Someone setting up a new copy of the project should install the dependencies, run the automated tests, and test the frontend with Ollama and Qwen3 8B on the intended computer or Longleaf allocation. Reproducing our original scores also requires the saved research data and documents, which are not included in this repository.
+
+Before using the outputs for real policy research, researchers should independently check factual claims against the original treaty documents.

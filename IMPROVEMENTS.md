@@ -1,33 +1,23 @@
-# Research platform hardening — November 2026
+# Changes We Made to the Platform
 
-This version extends the supplied Team 11 project without replacing its professor-provided RAG components.
+We made several updates as we moved from the starter application to our DATA 520 experiment.
 
-## Reliability changes
+## Keeping the experiments organized
 
-- Validates the **scenario ID** in every model output, not just stakeholder IDs.
-- Runs **Pydantic, citation-ID, stakeholder-order and scenario validation inside the auditable retry loop**. Failed validation attempts remain in the `attempts` table with the raw response and explicit error.
-- Checks context estimates for **each actual condition prompt**, including multi-agent stakeholder-specific instructions, not only a representative structured prompt.
-- Refuses outputs whose **reported** prompt token count plus the reserved output budget exceeds the configured context window. This adds a post-inference safety check, not a mathematical guarantee that the Ollama server never truncated its input.
-- Adds Windows PowerShell launch scripts for installing dependencies, downloading Qwen3 8B and starting the server against standard local Ollama port 11434.
+- The application checks that generated responses use the correct scenario and stakeholder IDs.
+- Responses that fail validation are saved as failed attempts rather than counted as completed experiments.
+- Each experimental condition uses the same frozen source passages, while its instructions differ.
+- We record prompts, model settings, and citations to make it easier to review individual runs.
+- We added startup scripts for local computers and Slurm job scripts for UNC Longleaf.
 
-## Important scientific caveats
+## What these changes don't solve
 
-- The current context check is a conservative character-based approximation plus post-inference Ollama statistics. It is **not exact tokenizer-level verification**. For publication-grade assurance, independently verify token counts against the model's actual tokenizer and ensure the backend does not truncate.
-- A structurally valid citation can still fail to support its claim. Two blinded human reviewers are essential.
-- A valid JSON response is not proof of historical accuracy.
-- The five-scenario study requires five approved historic corpora, frozen reference checklists, 45 successful runs and independently scored outputs. None are fabricated or prefilled.
-- Live Ollama inference, the full Flask UI and UNC Longleaf operation need testing on a machine with the dependencies and model installed.
+Getting valid JSON or an existing citation ID doesn't mean a statement is historically correct. Our code also estimates whether a prompt fits the model's available context, but that check isn't a substitute for verifying the exact token count.
 
-## Windows quick start
+In our reported treaty study, 42 of the 45 planned runs completed. The three missing runs were in the Ramsar multi-agent condition. Our accuracy and coverage results were evaluated with AI assistance, not independently verified by human reviewers.
 
-Install **Python 3.11+** and **Ollama**, then open **PowerShell in this folder**:
+## Running the application
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
-powershell -ExecutionPolicy Bypass -File .\start_windows.ps1 tests
-powershell -ExecutionPolicy Bypass -File .\start_windows.ps1
-```
+Install Python and Ollama, then use the instructions in [README.md](README.md). The repository includes `setup_local.sh`, `start_local.sh`, `setup_windows.ps1`, and `start_windows.ps1`. UNC Longleaf users should run the application on an approved compute node, not a login node.
 
-Open `http://127.0.0.1:3001` in your browser. Keep the terminal open while using the web interface. Use `Ctrl+C` to stop it.
-
-macOS/Linux users should use `bash setup_local.sh` and `bash start_local.sh` instead. UNC Longleaf users should use the existing documented Slurm scripts.
+The code does not include the original datasets, experiment database, or downloaded model files. Those have to be set up separately before reproducing the full study.

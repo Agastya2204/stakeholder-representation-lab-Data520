@@ -1,87 +1,50 @@
-# DATA 520 — Experiment v2 (upgrade package)
+# Environmental Policy Experiment (V2)
 
-## What this upgrade changes
+This file explains the updated experiment that we used for our DATA 520 research. For a general introduction to the project, start with [README.md](README.md).
 
-- **A distinct Experiment v2.** The initial `~/data520_project/rag` is not edited. The deployment script copies it to `~/data520_project_v2/rag`, preserves an immutable-by-convention `v1_snapshot.sqlite3`, creates a separate `v1_evaluation.sqlite3` for AI ratings of the baseline, and clears only **final-study** generations from the v2 **copy**. Pilot outputs are retained. It refuses to install over an existing v2 workspace.
-- **Controlled Qwen3 structured output.** Every condition receives common output-length limits and the same source citation ID whitelist. Native Ollama JSON schema constrains citation IDs, output structure, and stakeholder IDs. Pydantic and an independent citation check still reject invalid generations; failed attempts remain logged. Default budget is 1,024 tokens per stakeholder and three generation attempts (initial + two retries). v1 remains unchanged.
-- **Auditable AI evaluation.** A separate evaluator scores documented claims (`supported`, `partially_supported`, `contradicted`, `not_established`), and checklist items (`covered`, `partially_covered`, `omitted`, `contradicted`). Hypothetical actions are not scored as historical facts. All results, reasons, source IDs, model digests, and raw failed attempts are stored separately from legacy human-review records. Evaluations can resume by stakeholder without duplicating complete assessments.
-- **Frontend.** Human review and adjudication pages are removed from navigation, replaced by AI Evaluation, comparison, and results dashboards. V1 generation reliability is displayed as a preserved baseline, and the app can show V1 AI-assisted ratings after the separate baseline evaluation job completes.
-- **Research integrity.** The original question remains unchanged. Prompt/model hashes, scenario/checklist snapshots, and seed controls remain. Same-model AI evaluation may share generation biases; no independent human reviewers or reliability coefficients are claimed. Do **not** interpret checklist matching as verified historical truth.
+## What we compared
 
-## Deployment — three commands on a Longleaf LOGIN terminal
+We used Qwen3 8B in three configurations:
 
-First upload `DATA520_v2_upgrade.tar.gz` to **Files → Home Directory** in UNC Open OnDemand.
+1. **Unstructured single-agent:** one model call analyzes the evidence and responds without additional stakeholder-by-stakeholder instructions.
+2. **Structured single-agent:** one call follows a clearer sequence for examining the assigned roles.
+3. **Multi-agent:** separate calls examine assigned roles, and we combine the outputs. The agents do not talk to each other.
 
-```bash
-tar -xzf ~/DATA520_v2_upgrade.tar.gz -C ~
-bash ~/DATA520_v2_upgrade/deploy.sh
-cd ~/data520_project_v2/rag
-```
+We used historical environmental agreements and checked whether each approach represented the documented responsibilities in the source material. Some assigned roles were actual stakeholders, while others were categories of policy work. That choice may have affected what the model emphasized.
 
-This should print `cleared_final_runs: 45` and `preserved_pilot_runs: 9` for the supplied version. It will not overwrite v1. The model, Ollama container, caches, and venv are symlinked to existing installations rather than copied.
+## How we checked the responses
 
-## Submit the separate v2 jobs
+Each condition used the same frozen source evidence for a scenario. The program checked response formatting and citation IDs and saved failed attempts. A separate AI-assisted evaluator then looked at factual support and whether key responsibilities from a reference checklist were included.
 
-```bash
-cd ~/data520_project_v2/rag
-GEN_JOB=$(sbatch --parsable v2_generate.slurm)
-echo "Generation job: $GEN_JOB"
-sbatch --dependency=afterany:$GEN_JOB v2_evaluate.slurm
-```
+We treated statements about documented treaty responsibilities differently from hypothetical actions. The checklist wasn't provided to the model while it generated answers.
 
-This queues AI evaluation to start after generation finishes, **even if some outputs fail validation**. If the evaluation does not finish before its GPU time limit, submit `sbatch v2_evaluate.slurm` again: complete parts resume, and the existing validated generations are unchanged. Do not concurrently launch multiple evaluators against the same database.
+This process helps us compare outputs, but **AI evaluation is not the same as independent human verification**. We still need people to check whether the cited passages really support each claim.
 
-Optionally evaluate **V1 separately** for a baseline comparison (the v1 source DB is still never modified):
+## Study results and limits
+
+We planned five agreements × three configurations × three repetitions, for 45 runs. We completed 42. All three missing runs were for the Ramsar multi-agent condition after a statement-ID problem, so the balanced comparison used the four agreements with complete results.
+
+The multi-agent method showed slightly higher checklist coverage, while the unstructured single-agent method showed slightly higher factual support. The differences were not statistically significant. Our results shouldn't be read as proof that one method is better in general.
+
+## Running V2 on Longleaf
+
+Use an approved compute node or Open OnDemand Desktop session; model inference should not run on a login node. In the project folder, the normal application launcher is:
 
 ```bash
-sbatch v2_evaluate_v1.slurm
-```
-
-**Queue availability, site quotas, and GPU-runtime requirements cannot be verified without accessing Longleaf.** The Slurm scripts request `l40-gpu`, `gpu_access`, one GPU, 4 CPUs, 24 GB memory, and 4-hour allocations. Adjust only to approved local policies; save any changes with your reproducibility record.
-
-To monitor jobs:
-
-```bash
-squeue -u "$USER"
-sacct -j JOB_ID --format=JobID,State,ExitCode,Elapsed
-```
-
-The logs will appear under `~/data520_project_v2/rag/research_data/` and are named `v2-generate-JOBID.log`, `v2-evaluate-JOBID.log`, or `v1-evaluate-JOBID.log`.
-
-## Launch the upgraded frontend
-
-Start an **approved interactive compute-node or Desktop allocation**; don't start `start.sh` on a login node. Inside the compute session:
-
-```bash
-cd ~/data520_project_v2/rag
 bash start.sh
 ```
 
-The browser inside a Longleaf Desktop can open `http://127.0.0.1:3001` (use the actual printed port). For browser access from Windows via a single-hop tunnel, `WEB_BIND_HOST=0.0.0.0 bash start.sh` is an opt-in temporary workaround, **not** a recommended public deployment: it exposes the development server on compute-node interfaces. Prefer the authorized Desktop, authenticated application access, or a site-approved web proxy. Do not use the open network binding for public or untrusted environments.
+The application uses Ollama and Qwen3 8B. The repository includes Slurm scripts such as `v2_generate.slurm`, `v2_evaluate.slurm`, and `data520_pilot80.slurm` for experiment jobs. Check the scripts' paths, resource requests, and database settings for your allocation before running them. **Don't run experiment jobs against the original study database without a backup.**
 
-### Initial app access
-
-This v2 version requires creation of a **researcher account** before accepting database-changing API requests. Use the **Account** tab to bootstrap one the first time; existing passwords were never included in the upgrade archive. The original separate v1 database is not changed.
-
-## Data interpretation
-
-- V2 generation reliability: `valid / 15` for each method.
-- AI-assessed checklist coverage: full match = 1, partial = 0.5, omitted / contradicted = 0; denominator comprises rated checklist items. **No evaluation** = missing value, not zero.
-- AI-assessed factual support: documented statements only; do not count hypothetical actions as historical facts.
-- Reliability-adjusted checklist coverage includes failed generations as zero delivered coverage, but does **not** call those failures factual inaccuracies.
-- Paired comparisons use **five scenarios as the maximum independent sample units**, requiring three fully evaluated repetitions per method within each scenario. This is descriptive and exploratory.
-- V1 vs V2 reflects changes to prompts, constraints, output handling and evaluation design. It is an engineering comparison, not proof that multi-agent prompting causally improves accuracy.
-
-## Tests before launch
+You can check parts of the code with:
 
 ```bash
-cd ~/data520_project_v2/rag
 python -m pytest -q tests/test_v2.py
 python -m compileall -q research server.py research_cli.py
 ```
 
-The v2 upgrade was unit-tested offline on the exported sample database. Actual Ollama/Slurm GPU generation and full browser behavior must be tested on Longleaf because the sandbox cannot access your cluster.
+These checks don't test the historical correctness of AI responses. The original documents, experiment database, and downloaded model files are not included in the GitHub repository.
 
-## Critical remaining limitations
+## Next steps
 
-The study's historical source records represent treaty obligations more clearly than delegation-specific negotiating positions. The same model architecture can judge and generate, introducing correlated errors. No code change can turn AI ratings into independently validated historical ground truth. Keep these limitations in the paper and demo.
+The main priorities are independent human review of the statements and citations, confirming source provenance, addressing the missing Ramsar runs, and testing whether the platform is useful for analysts working with real documents.
